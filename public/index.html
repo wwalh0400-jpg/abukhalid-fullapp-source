@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>أبو خالد للتموين الغذائي</title>
+<style>
+:root{
+  --g:#1f8f47;--gd:#166a35;--gs:#e9f8ee;--red:#d92d20;
+  --txt:#15311f;--mt:#63806e;--sh:0 12px 32px rgba(15,61,28,.1);--r:22px;
+  --bg:#f4fbf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.w{width:min(1200px,calc(100% - 32px));margin:0 auto}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.9);border-bottom:1px solid rgba(31,143,71,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--g),#54c270);
+  display:grid;place-items:center;color:#fff;font-size:22px;font-weight:900;box-shadow:var(--sh)}
+.brand-info h1{font-size:1.1rem;margin:0}
+.brand-info p{font-size:.85rem;color:var(--mt);margin:3px 0 0}
+.links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.links a,.nav-acts button{border:0;background:transparent;padding:9px 13px;border-radius:13px;cursor:pointer;color:var(--txt);font-size:.92rem;white-space:nowrap}
+.links a:hover,.nav-acts button:hover{background:var(--gs)}
+.nav-acts{display:flex;gap:8px;align-items:center}
+.pill{background:var(--g);color:#fff!important;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700;box-shadow:var(--sh)}
+.pill:hover{background:var(--gd)}
+/* Hero */
+.hero{padding:28px 0 18px}
+.hero-g{display:grid;grid-template-columns:1.2fr .85fr;gap:20px;align-items:start}
+.hero-card{background:#fff;border-radius:28px;box-shadow:var(--sh);padding:30px;border:1px solid rgba(31,143,71,.08)}
+.hero-note{color:var(--g);font-weight:700;font-size:.92rem;margin-bottom:10px}
+.hero-card h2{font-size:clamp(1.7rem,2.8vw,2.6rem);line-height:1.3;margin-bottom:12px}
+.hero-card p{color:#4a6353;line-height:1.9;margin-bottom:20px}
+.hero-acts{display:flex;gap:10px;flex-wrap:wrap}
+.sec-btn{border:1px solid rgba(31,143,71,.18);background:#fff;color:var(--gd);border-radius:999px;padding:10px 18px;cursor:pointer}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{padding:14px;border-radius:18px;background:#fff;border:1px solid rgba(31,143,71,.09)}
+.stat strong{display:block;font-size:1.1rem;color:var(--gd)}
+.stat span{color:var(--mt);font-size:.88rem}
+.hero-side{display:grid;gap:12px}
+.notice{background:#fff;border:1px solid rgba(31,143,71,.14);border-radius:20px;padding:16px}
+.notice.red{background:#fff6f5;border-color:rgba(217,45,32,.18)}
+.notice h4{margin:0 0 7px;font-size:.97rem}
+.notice p{color:#5a6e60;line-height:1.8;font-size:.92rem}
+/* Search */
+.sb{padding:14px 0 4px}
+.sbox{display:grid;grid-template-columns:1fr auto;gap:10px;background:#fff;border-radius:20px;padding:10px 12px;border:1px solid rgba(31,143,71,.12);box-shadow:var(--sh)}
+.sbox input{border:0;outline:0;font-size:1rem;padding:8px 10px}
+/* Section commons */
+section.sec{padding:16px 0 10px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.sh h3{font-size:1.4rem}
+.sh p{color:var(--mt)}
+/* Category cards */
+.catg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ccard{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px;border:1px solid rgba(31,143,71,.08);transition:.2s transform}
+.ccard:hover{transform:translateY(-4px)}
+.cicn{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#dcf4e3,#b4e8c3);display:grid;place-items:center;font-size:28px;margin-bottom:10px}
+.ccard h4{font-size:1rem}
+.ccard p{color:var(--mt);font-size:.88rem;margin:4px 0 10px}
+/* Products */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid rgba(31,143,71,.14);background:#fff;cursor:pointer;font-size:.9rem;white-space:nowrap;flex:0 0 auto}
+.chip.act{background:var(--g);color:#fff;border-color:var(--g)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(31,143,71,.08)}
+.pm{aspect-ratio:1/1;display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#7ed498,#238f4a);position:relative;overflow:hidden}
+.pm img{width:100%;height:100%;object-fit:cover}
+.pbadge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.92);color:var(--gd);padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+.pb{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pb h4{font-size:.97rem}
+.pb .sub{color:var(--mt);font-size:.86rem}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:1.1rem;font-weight:800;color:var(--gd)}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:32px;height:32px;border-radius:10px;border:0;cursor:pointer;background:var(--gs);color:var(--gd);font-size:.95rem}
+.pacts{display:grid;grid-template-columns:1fr auto;gap:8px}
+.ghost{border:1px solid rgba(31,143,71,.16);background:#fff;color:var(--gd);border-radius:13px;padding:9px 12px;cursor:pointer}
+/* Cart panel */
+.overlay{position:fixed;inset:0;background:rgba(12,36,20,.36);opacity:0;pointer-events:none;transition:.25s;z-index:109}
+.overlay.on{opacity:1;pointer-events:auto}
+.cart{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:#fff;box-shadow:-18px 0 42px rgba(0,0,0,.14);transform:translateX(110%);transition:.28s;z-index:110;display:flex;flex-direction:column}
+.cart.on{transform:translateX(0)}
+.ch,.cf{padding:16px 18px}
+.ch{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(31,143,71,.1)}
+.cbody{padding:12px 16px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.ci{border:1px solid rgba(31,143,71,.1);border-radius:16px;padding:12px;display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center}
+.ct{width:60px;height:60px;border-radius:13px;background:linear-gradient(135deg,#7ed498,#238f4a);display:grid;place-items:center;color:#fff;font-size:26px;overflow:hidden}
+.ct img{width:100%;height:100%;object-fit:cover}
+.cf{border-top:1px solid rgba(31,143,71,.1);display:flex;flex-direction:column;gap:10px}
+.sr{display:flex;justify-content:space-between;color:var(--mt)}
+.sr.tot{color:var(--txt);font-size:1.05rem;font-weight:800}
+/* Checkout */
+#checkout{padding:16px 0 36px}
+.co-card{background:#fff;border-radius:28px;box-shadow:var(--sh);padding:20px;border:1px solid rgba(31,143,71,.08)}
+.co-g{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:grid;gap:7px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:700;font-size:.92rem}
+.f input,.f select,.f textarea{padding:12px 13px;border-radius:13px;border:1px solid rgba(31,143,71,.16);outline:none;background:#fff;width:100%}
+.f textarea{min-height:82px;resize:vertical}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fbtns > *{flex:1 1 220px}
+.zone-card{padding:16px;border-radius:20px;border:1px solid rgba(31,143,71,.12);background:linear-gradient(180deg,#fff,#f3fbf6);display:flex;flex-direction:column;gap:12px}
+.zone-card.fail{background:#fff6f5;border-color:rgba(217,45,32,.18)}
+.mc{aspect-ratio:16/10;border-radius:16px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,rgba(31,143,71,.18) 0 18%,rgba(31,143,71,.09) 18% 32%,rgba(31,143,71,.05) 32% 44%,rgba(31,143,71,.03) 44% 54%,#ecf7ef 54%);
+  border:1px dashed rgba(31,143,71,.2)}
+.sp,.up{position:absolute;width:16px;height:16px;border-radius:999px;transform:translate(-50%,-50%)}
+.sp{top:50%;left:50%;background:var(--g);box-shadow:0 0 0 7px rgba(31,143,71,.18)}
+.up{background:#1a4fff}
+.ml{position:absolute;background:#fff;padding:6px 10px;border-radius:999px;box-shadow:var(--sh);font-size:.8rem}
+.sum-card{padding:16px;border-radius:20px;border:1px solid rgba(31,143,71,.12);background:#fff;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+/* Toast */
+.toast{position:fixed;bottom:28px;right:50%;transform:translateX(50%);background:var(--gd);color:#fff;padding:14px 22px;border-radius:999px;z-index:200;box-shadow:var(--sh);opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+/* Empty / misc */
+.empty{padding:22px;text-align:center;color:var(--mt);border:1px dashed rgba(31,143,71,.16);border-radius:16px}
+/* Footer */
+.footer{padding:22px 0 40px}
+.fbox{background:#fff;border-radius:24px;box-shadow:var(--sh);padding:18px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border:1px solid rgba(31,143,71,.08)}
+.small{font-size:.88rem;color:var(--mt)}
+.danger{color:var(--red)}
+/* Loading spinner */
+.spin{display:inline-block;width:22px;height:22px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* Responsive */
+@media(max-width:1050px){.hero-g,.co-g{grid-template-columns:1fr}}
+@media(max-width:860px){.hero{padding:18px 0 12px}.hero-card{padding:22px}.hero-stats,.fgrid{grid-template-columns:1fr}.sbox{grid-template-columns:1fr}.links{overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.chips{overflow:auto;flex-wrap:nowrap;padding-bottom:6px}.fbox{justify-content:center;text-align:center}}
+@media(max-width:720px){.nav{flex-direction:column;align-items:stretch}.brand{align-items:flex-start}.nav-acts{justify-content:space-between}.ci{grid-template-columns:52px 1fr}.ci > div:last-child{grid-column:2}.cart{width:100%}.hero-note{font-size:.84rem}.hero-card h2{font-size:1.45rem}.hero-card p,.notice p{font-size:.9rem}.pb h4{font-size:1rem}.price{font-size:1rem}.f input,.f select,.f textarea{font-size:16px}}
+@media(max-width:480px){.w{width:min(100% - 20px,1200px)}.logo{width:46px;height:46px;font-size:19px}.brand-info h1{font-size:1rem}.hero-card{padding:18px}.co-card{padding:16px}.pm{font-size:2.2rem}.pacts{grid-template-columns:1fr}.qty button{width:30px;height:30px}.mc{aspect-ratio:1/1}.toast{width:calc(100% - 24px);right:12px;transform:none;text-align:center}}
+@media(max-height:860px) and (min-width:900px){.hero{padding-top:16px}.hero-card{padding:22px}.hero-stats{grid-template-columns:repeat(3,1fr)}.notice{padding:13px}}
+</style>
+</head>
+<body>
+<!-- Overlay + Cart -->
+<div class="overlay" id="ov"></div>
+<aside class="cart" id="cp">
+  <div class="ch">
+    <div>
+      <strong id="cTitle">سلة المشتريات</strong>
+      <div class="small" id="cSub">راجع الطلب قبل الإرسال</div>
+    </div>
+    <button class="ghost" onclick="toggleCart(false)">✕</button>
+  </div>
+  <div class="cbody" id="cBody"></div>
+  <div class="cf">
+    <div class="sr"><span id="cSubLbl">المجموع</span><strong id="cSubVal">0 ر.س</strong></div>
+    <div class="sr tot"><span id="cTotLbl">الإجمالي</span><strong id="cTotVal">0 ر.س</strong></div>
+    <button class="pill" onclick="goCheckout()" id="cCont">متابعة الطلب</button>
+  </div>
+</aside>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="w nav">
+    <div class="brand">
+      <div class="logo">أك</div>
+      <div class="brand-info">
+        <h1 id="bName">أبو خالد للتموين الغذائي</h1>
+        <p id="bTag">سوبر ماركت | طلب سريع عبر واتساب</p>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#home" id="nHome">الرئيسية</a>
+      <a href="#categories" id="nCats">الأقسام</a>
+      <a href="#products" id="nProds">المنتجات</a>
+      <a href="#checkout" id="nCO">إتمام الطلب</a>
+      <a href="admin.html" id="nAdmin">لوحة التحكم</a>
+    </nav>
+    <div class="nav-acts">
+      <button onclick="toggleLang()" id="lBtn">EN</button>
+      <button class="pill" onclick="toggleCart(true)"><span id="cBtnTxt">السلة</span> (<span id="cCount">0</span>)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="w hero-g">
+    <div class="hero-card">
+      <div class="hero-note" id="hNote">نسخة تشغيلية متصلة بالخادم</div>
+      <h2 id="hTitle">اطلب احتياجات البيت والسوبر ماركت من مكان واحد</h2>
+      <p id="hDesc">أقسام متعددة، سلة مشتريات، تحقق من نطاق التوصيل الجغرافي، وتحويل الطلب تلقائيًا إلى واتساب مع إجمالي السعر الكامل.</p>
+      <div class="hero-acts">
+        <button class="pill" onclick="scrollTo('#products')" id="hShop">ابدأ التسوق</button>
+        <button class="sec-btn" onclick="scrollTo('#checkout')" id="hChk">تحقق من التوصيل</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong id="hStat1">6</strong><span id="hStat1L">أقسام رئيسية</span></div>
+        <div class="stat"><strong id="hStat2">18</strong><span id="hStat2L">منتج متاح</span></div>
+        <div class="stat"><strong id="hStat3">واتساب</strong><span id="hStat3L">إرسال الطلب فورًا</span></div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="notice">
+        <h4 id="n1T">طلب مباشر وسريع</h4>
+        <p id="n1D">كل منتج له صورة وسعر وزر إضافة للسلة. الطلب يُرسل مباشرة إلى واتساب المتجر بتفاصيل كاملة.</p>
+      </div>
+      <div class="notice red">
+        <h4 id="n2T">تنبيه النطاق الجغرافي</h4>
+        <p id="n2D">يرفض النظام تلقائيًا أي طلب خارج الدائرة المحددة حول المتجر. تظهر تنبيه أحمر للعميل خارج النطاق.</p>
+      </div>
+      <div class="notice">
+        <h4 id="n3T">لوحة تحكم كاملة</h4>
+        <p id="n3D">أضف منتجات، غيّر الأسعار، ارفع الصور، أدر الطلبات ومناطق التوصيل كلها من مكان واحد.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search -->
+<div class="sb">
+  <div class="w">
+    <div class="sbox">
+      <input id="search" oninput="applyFilter()" placeholder="ابحث عن منتج..." />
+      <button class="pill" onclick="resetFilter()" id="rBtn">إعادة ضبط</button>
+    </div>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="sec" id="categories">
+  <div class="w">
+    <div class="sh"><div><h3 id="catT">الأقسام</h3><p id="catD">اختر القسم لعرض منتجاته</p></div></div>
+    <div class="catg" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="sec" id="products">
+  <div class="w">
+    <div class="sh"><div><h3 id="prodT">المنتجات</h3><p id="prodD">كل المنتجات المتاحة حاليًا</p></div></div>
+    <div class="chips" id="catChips"></div>
+    <div class="pgrid" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- Checkout -->
+<section id="checkout">
+  <div class="w">
+    <div class="co-card">
+      <div class="sh"><div><h3 id="coT">إتمام الطلب</h3><p id="coD">سجل بياناتك، تحقق من نطاق التوصيل، ثم أرسل طلبك إلى واتساب</p></div></div>
+      <div class="co-g">
+        <div>
+          <div class="fgrid">
+            <div class="f"><label id="fName">الاسم</label><input id="iName" /></div>
+            <div class="f"><label id="fPhone">رقم الجوال</label><input id="iPhone" /></div>
+            <div class="f"><label id="fCity">المدينة</label><input id="iCity" /></div>
+            <div class="f"><label id="fArea">الحي</label><input id="iArea" /></div>
+            <div class="f"><label id="fLat">خط العرض</label><input id="iLat" type="number" step="any" /></div>
+            <div class="f"><label id="fLng">خط الطول</label><input id="iLng" type="number" step="any" /></div>
+            <div class="f full"><label id="fNotes">ملاحظات</label><textarea id="iNotes"></textarea></div>
+          </div>
+          <div class="fbtns">
+            <button class="sec-btn" onclick="simIn()" id="bSimIn">تجربة داخل النطاق</button>
+            <button class="sec-btn" onclick="simOut()" id="bSimOut">تجربة خارج النطاق</button>
+            <button class="pill" onclick="validateZone()" id="bValZ">تحقق من التوصيل</button>
+          </div>
+        </div>
+        <div>
+          <div class="zone-card" id="zCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <strong id="zTitle">حالة النطاق</strong>
+              <span class="small" id="zRadiusLbl">نصف القطر: 3 كم</span>
+            </div>
+            <div class="mc">
+              <div class="sp" title="موقع المتجر"></div>
+              <div class="up" id="up" style="top:50%;left:50%"></div>
+              <div class="ml" style="top:12px;right:12px" id="zSL">المتجر</div>
+              <div class="ml" style="bottom:12px;left:12px" id="zCL">العميل</div>
+            </div>
+            <p id="zTxt">لم يتم التحقق بعد. اضغط تحقق من التوصيل أو جرب الأزرار.</p>
+          </div>
+          <div class="sum-card">
+            <strong id="sumT">ملخص الطلب</strong>
+            <div id="sumBody"></div>
+            <button class="pill" onclick="sendOrder()" id="bSend">إرسال الطلب إلى واتساب</button>
+            <div class="small" id="wNote">سيتم فتح واتساب بالطلب كاملاً برقم المتجر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="w footer-inner">
+    <div class="fbox">
+      <div>
+        <strong id="fBrand">أبو خالد للتموين الغذائي</strong>
+        <div class="small" id="fD">سوبر ماركت إلكتروني مع طلب عبر واتساب</div>
+      </div>
+      <div class="small">
+        <a href="admin.html">لوحة التحكم</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const API = '';
+let db = { settings: { deliveryRadiusKm:3, currency:'ر.س' }, categories:[], products:[] };
+let cart = JSON.parse(localStorage.getItem('ak_cart') || '[]');
+let lang = localStorage.getItem('ak_lang') || 'ar';
+let selCat = 'all';
+let searchQ = '';
+let zonePassed = false;
+let whatsappUrl = '';
+
+const T = {
+  ar:{ dir:'rtl', lang:'ar', shop:'ابدأ التسوق', chk:'تحقق من التوصيل', cats:'الأقسام', catD:'اختر القسم لعرض منتجاته', prods:'المنتجات', prodD:'كل المنتجات المتاحة', addCart:'أضف للسلة', cart:'السلة', cont:'متابعة الطلب', co:'إتمام الطلب', coD:'سجل بياناتك، تحقق من نطاق التوصيل، ثم أرسل طلبك', val:'تحقق من التوصيل', send:'إرسال الطلب إلى واتساب', total:'الإجمالي', sub:'المجموع', qty:'الكمية', remove:'حذف', reset:'إعادة ضبط', simIn:'تجربة داخل النطاق', simOut:'تجربة خارج النطاق', name:'الاسم', phone:'رقم الجوال', city:'المدينة', area:'الحي', lat:'خط العرض', lng:'خط الطول', notes:'ملاحظات', zIdle:'لم يتم التحقق بعد. اضغط تحقق أو جرب الأزرار.', zPass:d=>`العميل داخل النطاق ✅ — المسافة التقديرية ${d.toFixed(2)} كم`, zFail:d=>`خارج النطاق 🚫 — المسافة ${d.toFixed(2)} كم. لا يمكن تسليم الطلب.`, emptyCart:'السلة فارغة — ابدأ بإضافة منتجات.', sumEmpty:'لا توجد منتجات في السلة.', requiredMsg:'أدخل الاسم والجوال والمدينة وأضف منتجات للسلة.', zoneReq:'تحقق من نطاق التوصيل أولاً قبل الإرسال.', radius:'نصف القطر', km:'كم', store:'المتجر', customer:'العميل', summary:'ملخص الطلب', waNote:'سيتم فتح واتساب بالطلب كاملاً برقم المتجر', heroTitle:'اطلب احتياجات البيت والسوبر ماركت من مكان واحد', heroDesc:'أقسام متعددة، سلة مشتريات، تحقق من نطاق التوصيل الجغرافي، وتحويل الطلب تلقائيًا إلى واتساب مع إجمالي السعر الكامل.', tag:'سوبر ماركت | طلب سريع عبر واتساب', s1L:'أقسام رئيسية', s2L:'منتج متاح', s3L:'إرسال الطلب فورًا', n1T:'طلب مباشر وسريع', n1D:'كل منتج له صورة وسعر وزر إضافة للسلة. الطلب يُرسل إلى واتساب المتجر بتفاصيل كاملة.', n2T:'تنبيه النطاق الجغرافي', n2D:'يرفض النظام أي طلب خارج الدائرة المحددة حول المتجر. تظهر تنبيه أحمر.', n3T:'لوحة تحكم كاملة', n3D:'أضف منتجات، غيّر الأسعار، ارفع الصور، أدر الطلبات ومناطق التوصيل.', home:'الرئيسية', cats2:'الأقسام', prods2:'المنتجات', checkout:'إتمام الطلب', admin:'لوحة التحكم', view:'تفاصيل', products:'منتجات', heroNote:'نسخة تشغيلية متصلة بالخادم', cartT:'سلة المشتريات', cartS:'راجع الطلب قبل الإرسال' },
+  en:{ dir:'ltr', lang:'en', shop:'Start Shopping', chk:'Check Delivery', cats:'Categories', catD:'Select a category', prods:'Products', prodD:'All available products', addCart:'Add to cart', cart:'Cart', cont:'Continue Order', co:'Checkout', coD:'Enter your info, check delivery radius, then send to WhatsApp', val:'Validate Delivery', send:'Send Order to WhatsApp', total:'Total', sub:'Subtotal', qty:'Qty', remove:'Remove', reset:'Reset', simIn:'Simulate inside radius', simOut:'Simulate outside radius', name:'Name', phone:'Mobile', city:'City', area:'Area', lat:'Latitude', lng:'Longitude', notes:'Notes', zIdle:'Not checked yet. Press validate or use demo buttons.', zPass:d=>`Customer is inside radius ✅ — Distance: ${d.toFixed(2)} km`, zFail:d=>`Outside radius 🚫 — Distance: ${d.toFixed(2)} km. Order cannot be delivered.`, emptyCart:'Cart is empty — add some products.', sumEmpty:'No products in cart.', requiredMsg:'Please enter name, mobile, city and add products to cart.', zoneReq:'Validate delivery zone first.', radius:'Radius', km:'km', store:'Store', customer:'Customer', summary:'Order Summary', waNote:'WhatsApp will open with full order details', heroTitle:'Order your daily grocery needs from one place', heroDesc:'Multi-category products, shopping cart, geo delivery zone check, and automatic WhatsApp order message.', tag:'Grocery store | Quick WhatsApp ordering', s1L:'Main categories', s2L:'Available products', s3L:'Instant order send', n1T:'Fast direct ordering', n1D:'Every product has an image, price, and add-to-cart button. Order is sent to WhatsApp automatically.', n2T:'Delivery zone alert', n2D:'System automatically rejects orders outside the configured radius. Red alert shown to out-of-zone customers.', n3T:'Full admin panel', n3D:'Add products, edit prices, upload images, manage orders and delivery zones.', home:'Home', cats2:'Categories', prods2:'Products', checkout:'Checkout', admin:'Admin Panel', view:'Details', products:'products', heroNote:'Production version connected to server', cartT:'Shopping Cart', cartS:'Review order before sending' }
+};
+
+function t(k, arg){ const v = T[lang][k]; return typeof v === 'function' ? v(arg) : v; }
+function cur(v){ return `${Number(v).toFixed(Number.isInteger(v)?0:1)} ${db.settings.currency||'ر.س'}`; }
+function scrollTo(id){ document.querySelector(id)?.scrollIntoView({behavior:'smooth'}); }
+function showToast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('on'); setTimeout(()=>el.classList.remove('on'), 2400); }
+function toggleCart(on){ document.getElementById('cp').classList.toggle('on',on); document.getElementById('ov').classList.toggle('on',on); }
+function toggleLang(){ lang = lang==='ar'?'en':'ar'; localStorage.setItem('ak_lang',lang); renderAll(); }
+function goCheckout(){ toggleCart(false); scrollTo('#checkout'); }
+
+async function loadPublicData(){
+  try{
+    const [sRes, pRes] = await Promise.all([
+      fetch('/api/public-settings').then(r=>r.json()).catch(()=>null),
+      fetch('/api/products').then(r=>r.json()).catch(()=>[]),
+    ]);
+    const cRes = await fetch('/api/categories').then(r=>r.json()).catch(()=>[]);
+    if(sRes) db.settings = sRes;
+    db.products = Array.isArray(pRes) ? pRes : [];
+    db.categories = Array.isArray(cRes) ? cRes : [];
+  }catch(e){ console.warn('Using fallback data', e); }
+}
+
+function renderTexts(){
+  document.documentElement.dir = t('dir');
+  document.documentElement.lang = t('lang');
+  document.getElementById('lBtn').textContent = lang==='ar'?'EN':'AR';
+  const map = { bName:'', bTag:'tag', nHome:'home', nCats:'cats2', nProds:'prods2', nCO:'checkout', nAdmin:'admin', cBtnTxt:'cart', hNote:'heroNote', hTitle:'heroTitle', hDesc:'heroDesc', hShop:'shop', hChk:'chk', hStat1L:'s1L', hStat2L:'s2L', hStat3L:'s3L', n1T:'n1T', n1D:'n1D', n2T:'n2T', n2D:'n2D', n3T:'n3T', n3D:'n3D', catT:'cats', catD:'catD', prodT:'prods', prodD:'prodD', cTitle:'cartT', cSub:'cartS', cCont:'cont', cSubLbl:'sub', cTotLbl:'total', fName:'name', fPhone:'phone', fCity:'city', fArea:'area', fLat:'lat', fLng:'lng', fNotes:'notes', bSimIn:'simIn', bSimOut:'simOut', bValZ:'val', zTitle:'', bSend:'send', wNote:'waNote', sumT:'summary', coT:'co', coD:'coD', rBtn:'reset', fBrand:'', fD:'tag' };
+  Object.entries(map).forEach(([id,k])=>{ if(!k) return; const el=document.getElementById(id); if(el) el.textContent = t(k); });
+  const hS2 = db.products.length;
+  document.getElementById('hStat1').textContent = db.categories.length || 6;
+  document.getElementById('hStat2').textContent = hS2;
+  document.getElementById('hStat3').textContent = lang==='ar'?'واتساب':'WhatsApp';
+  document.getElementById('search').placeholder = lang==='ar'?'ابحث عن منتج...':'Search for a product...';
+  document.getElementById('zRadiusLbl').textContent = `${t('radius')}: ${db.settings.deliveryRadiusKm} ${t('km')}`;
+  document.getElementById('zSL').textContent = t('store');
+  document.getElementById('zCL').textContent = t('customer');
+}
+
+function catName(c){ return lang==='ar'? c.nameAr : c.nameEn; }
+function prodName(p){ return lang==='ar'? p.nameAr : p.nameEn; }
+function getCatById(id){ return db.categories.find(c=>c.id===id); }
+
+function renderCatGrid(){
+  document.getElementById('catGrid').innerHTML = db.categories.map(c=>{
+    const cnt = db.products.filter(p=>p.category===c.id).length;
+    return `<div class="ccard">
+      <div class="cicn">${c.icon||'🛒'}</div>
+      <h4>${catName(c)}</h4>
+      <p>${cnt} ${t('products')}</p>
+      <button class="sec-btn" onclick="setCat('${c.id}')">${lang==='ar'?'عرض المنتجات':'View products'}</button>
+    </div>`;
+  }).join('');
+  document.getElementById('catChips').innerHTML = [
+    `<button class="chip ${selCat==='all'?'act':''}" onclick="setCat('all')">${lang==='ar'?'الكل':'All'}</button>`,
+    ...db.categories.map(c=>`<button class="chip ${selCat===c.id?'act':''}" onclick="setCat('${c.id}')">${c.icon} ${catName(c)}</button>`)
+  ].join('');
+}
+
+function setCat(id){ selCat = id; renderCatGrid(); renderProdGrid(); }
+
+function getFiltered(){
+  return db.products.filter(p=>{
+    const mc = selCat==='all' || p.category===selCat;
+    const q = searchQ.trim().toLowerCase();
+    const ms = !q || (p.nameAr||'').toLowerCase().includes(q) || (p.nameEn||'').toLowerCase().includes(q);
+    return mc && ms;
+  });
+}
+
+function applyFilter(){ searchQ = document.getElementById('search').value; renderProdGrid(); }
+function resetFilter(){ searchQ=''; selCat='all'; document.getElementById('search').value=''; renderCatGrid(); renderProdGrid(); }
+
+function cartQty(id){ return cart.find(i=>i.id===id)?.qty || 1; }
+
+function renderProdGrid(){
+  const filtered = getFiltered();
+  const grid = document.getElementById('prodGrid');
+  if(!filtered.length){ grid.innerHTML=`<div class="empty" style="grid-column:1/-1">${lang==='ar'?'لا توجد منتجات مطابقة':'No matching products'}</div>`; return; }
+  grid.innerHTML = filtered.map(p=>{
+    const cat = getCatById(p.category);
+    const q = cartQty(p.id);
+    return `<article class="pc">
+      <div class="pm">${p.image?`<img src="${p.image}" alt="${prodName(p)}" loading="lazy"/>`:(p.emoji||'🛍️')}
+        <div class="pbadge">${cat ? catName(cat) : p.category}</div>
+      </div>
+      <div class="pb">
+        <div>
+          <h4>${prodName(p)}</h4>
+          <div class="sub">${lang==='ar'?p.nameEn:p.nameAr}</div>
+        </div>
+        <div class="prow">
+          <div class="price">${cur(p.price)}</div>
+          <div class="qty">
+            <button onclick="cQty(${p.id},-1)">−</button>
+            <span>${q}</span>
+            <button onclick="cQty(${p.id},1)">+</button>
+          </div>
+        </div>
+        <div class="pacts">
+          <button class="pill" onclick="addToCart(${p.id})">${t('addCart')}</button>
+          <button class="ghost" onclick="toggleCart(true)">🛒</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function cQty(id, delta){
+  const item = cart.find(i=>i.id===id);
+  if(!item && delta>0){ cart.push({id,qty:1}); }
+  else if(item){ item.qty+=delta; if(item.qty<=0) cart=cart.filter(i=>i.id!==id); }
+  saveCart(); renderProdGrid(); renderCartPanel(); renderSummary();
+}
+
+function addToCart(id){
+  const item = cart.find(i=>i.id===id);
+  if(item) item.qty++;
+  else cart.push({id, qty:1});
+  saveCart(); renderCartPanel(); renderSummary();
+  showToast(lang==='ar'?'✅ تمت الإضافة إلى السلة':'✅ Added to cart');
+}
+
+function removeFromCart(id){ cart=cart.filter(i=>i.id!==id); saveCart(); renderCartPanel(); renderSummary(); renderProdGrid(); }
+function saveCart(){ localStorage.setItem('ak_cart', JSON.stringify(cart)); }
+
+function cartDetail(){
+  return cart.map(ci=>{ const p=db.products.find(x=>x.id===ci.id); return p?{...p,qty:ci.qty,lineTotal:ci.qty*Number(p.price)}:null; }).filter(Boolean);
+}
+
+function cartTotals(){ const items=cartDetail(); const sub=items.reduce((s,i)=>s+i.lineTotal,0); return {sub, del:0, total:sub}; }
+
+function renderCartPanel(){
+  const items = cartDetail();
+  document.getElementById('cCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  const body = document.getElementById('cBody');
+  if(!items.length){ body.innerHTML=`<div class="empty">${t('emptyCart')}</div>`; }
+  else{ body.innerHTML=items.map(p=>`<div class="ci">
+    <div class="ct">${p.image?`<img src="${p.image}" alt="${prodName(p)}" />`:(p.emoji||'🛍️')}</div>
+    <div><strong>${prodName(p)}</strong><div class="small">${t('qty')}: ${p.qty}</div><div class="small">${cur(p.price)} × ${p.qty}</div></div>
+    <div style="display:grid;gap:6px;justify-items:end"><strong>${cur(p.lineTotal)}</strong><button class="ghost" onclick="removeFromCart(${p.id})">${t('remove')}</button></div>
+  </div>`).join(''); }
+  const tot = cartTotals();
+  document.getElementById('cSubVal').textContent = cur(tot.sub);
+  document.getElementById('cTotVal').textContent = cur(tot.total);
+}
+
+function renderSummary(){
+  const items = cartDetail();
+  const box = document.getElementById('sumBody');
+  if(!items.length){ box.innerHTML=`<div class="empty">${t('sumEmpty')}</div>`; return; }
+  const tot = cartTotals();
+  box.innerHTML = `<div style="display:grid;gap:8px">
+    ${items.map(p=>`<div class="sr"><span>${prodName(p)} × ${p.qty}</span><strong>${cur(p.lineTotal)}</strong></div>`).join('')}
+    <div class="sr tot"><span>${t('total')}</span><strong>${cur(tot.total)}</strong></div>
+  </div>`;
+}
+
+function haversine(lat1,lon1,lat2,lon2){ const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLon=(lon2-lon1)*Math.PI/180,a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2; return 2*R*Math.asin(Math.sqrt(a)); }
+
+function setUserPin(distKm){
+  const r=db.settings.deliveryRadiusKm; const norm=Math.min(distKm/Math.max(r,.5),2.4);
+  const pct=50+norm*20;
+  const up=document.getElementById('up');
+  up.style.left=`${pct}%`; up.style.top=`${50-Math.min(norm*9,22)}%`;
+}
+
+function simIn(){ const s=db.settings; document.getElementById('iLat').value=(s.storeLat+0.006).toFixed(6); document.getElementById('iLng').value=(s.storeLng+0.005).toFixed(6); validateZone(); }
+function simOut(){ const s=db.settings; document.getElementById('iLat').value=(s.storeLat+0.08).toFixed(6); document.getElementById('iLng').value=(s.storeLng+0.08).toFixed(6); validateZone(); }
+
+function validateZone(){
+  const lat=parseFloat(document.getElementById('iLat').value);
+  const lng=parseFloat(document.getElementById('iLng').value);
+  const card=document.getElementById('zCard');
+  if(isNaN(lat)||isNaN(lng)){ card.classList.add('fail'); document.getElementById('zTxt').textContent=lang==='ar'?'أدخل إحداثيات العميل أولاً.':'Enter customer coordinates first.'; zonePassed=false; return; }
+  const dist=haversine(db.settings.storeLat,db.settings.storeLng,lat,lng);
+  setUserPin(dist);
+  if(dist<=db.settings.deliveryRadiusKm){ card.classList.remove('fail'); document.getElementById('zTxt').textContent=t('zPass',dist); zonePassed=true; }
+  else{ card.classList.add('fail'); document.getElementById('zTxt').textContent=t('zFail',dist); zonePassed=false; }
+}
+
+async function sendOrder(){
+  const name=document.getElementById('iName').value.trim();
+  const phone=document.getElementById('iPhone').value.trim();
+  const city=document.getElementById('iCity').value.trim();
+  const area=document.getElementById('iArea').value.trim();
+  const notes=document.getElementById('iNotes').value.trim();
+  const lat=parseFloat(document.getElementById('iLat').value);
+  const lng=parseFloat(document.getElementById('iLng').value);
+  const items=cartDetail();
+  if(!name||!phone||!city||!items.length){ alert(t('requiredMsg')); return; }
+  if(!zonePassed){ alert(t('zoneReq')); return; }
+  const btn=document.getElementById('bSend');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+  try{
+    const res=await fetch('/api/orders',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ customer:{name,phone,city,area,notes}, items:items.map(p=>({id:p.id,qty:p.qty})), customerLat:lat, customerLng:lng }) });
+    if(!res.ok){ const j=await res.json(); throw new Error(j.message||'Error'); }
+    const j=await res.json();
+    cart=[]; saveCart(); renderCartPanel(); renderSummary(); renderProdGrid();
+    window.open(j.whatsappUrl,'_blank');
+    showToast(lang==='ar'?'✅ تم إرسال الطلب إلى واتساب':'✅ Order sent to WhatsApp');
+  }catch(e){ alert(e.message); }
+  finally{ btn.disabled=false; btn.textContent=t('send'); }
+}
+
+async function init(){
+  await loadPublicData();
+  renderAll();
+}
+function renderAll(){
+  renderTexts(); renderCatGrid(); renderProdGrid(); renderCartPanel(); renderSummary();
+  document.getElementById('zTxt').textContent = t('zIdle');
+  document.getElementById('zCard').classList.remove('fail');
+}
+document.getElementById('ov').addEventListener('click',()=>toggleCart(false));
+init();
+</script>
+</body>
+</html>

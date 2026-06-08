@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>لوحة تحكم أبو خالد</title>
+<style>
+:root{--g:#1f8f47;--gd:#166a35;--gs:#e9f8ee;--txt:#15311f;--mt:#647f70;--red:#d92d20;--bg:#f4fbf6;--sh:0 12px 32px rgba(15,61,28,.1);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}button,input,select,textarea{font-family:inherit}a{color:inherit;text-decoration:none}
+.w{width:min(1280px,calc(100% - 32px));margin:0 auto}
+.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(255,255,255,.9);border-bottom:1px solid rgba(31,143,71,.12)}
+.top-i{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--g),#54c270);display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:var(--sh)}.brand h1{font-size:1.15rem}.brand p{font-size:.86rem;color:var(--mt);margin-top:3px}
+.btn,.ghost{border:0;border-radius:14px;padding:11px 16px;cursor:pointer;font-weight:700}.btn{background:var(--g);color:#fff;box-shadow:var(--sh)}.btn:hover{background:var(--gd)}.ghost{background:#fff;color:var(--gd);border:1px solid rgba(31,143,71,.16)}
+.hero{padding:26px 0 18px}.hero-g{display:grid;grid-template-columns:1fr 340px;gap:16px}.card{background:#fff;border-radius:28px;box-shadow:var(--sh);border:1px solid rgba(31,143,71,.08)}.hero-c{padding:24px}.hero-c h2{font-size:1.9rem;margin-bottom:10px}.hero-c p{color:#546a5c;line-height:1.9}.note{margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff7e8;border:1px solid rgba(202,152,35,.16);color:#7a5d17}.hero-side{padding:18px;display:grid;gap:12px}.stat{padding:14px;border-radius:18px;background:linear-gradient(180deg,#fff,#f3fbf5);border:1px solid rgba(31,143,71,.1)}.stat strong{display:block;font-size:1.35rem;color:var(--gd)}.stat span{font-size:.9rem;color:var(--mt)}
+.main{display:grid;grid-template-columns:280px 1fr;gap:16px;padding-bottom:38px}.menu{padding:18px;display:grid;gap:10px;align-content:start}.mb{padding:14px 16px;border:1px solid rgba(31,143,71,.12);border-radius:16px;background:#fff;text-align:right;cursor:pointer}.mb.act{background:var(--g);color:#fff;border-color:var(--g)}
+.pane{display:none}.pane.act{display:block}.pane-c{padding:20px}.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:16px}.sh h3{font-size:1.35rem}.sh p{color:var(--mt)}
+.stats-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.s-card{padding:16px;border-radius:18px;background:linear-gradient(180deg,#fff,#f4fbf6);border:1px solid rgba(31,143,71,.08)}.s-card strong{display:block;font-size:1.22rem;color:var(--gd)}
+.grid2{display:grid;grid-template-columns:1fr 360px;gap:16px}.tools{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select,.f input,.f textarea,.f select{width:100%;padding:12px 13px;border-radius:13px;border:1px solid rgba(31,143,71,.16);outline:none;background:#fff}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f{display:grid;gap:7px}.f.full{grid-column:1/-1}.f label{font-weight:700;font-size:.92rem}
+table{width:100%;border-collapse:collapse}thead th{background:#eff9f2;color:var(--gd)}th,td{text-align:right;padding:13px 12px;border-bottom:1px solid rgba(31,143,71,.08);vertical-align:top}tbody tr:hover{background:#fbfefc}.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--gs);color:var(--gd);font-size:.84rem;font-weight:700}.tag.red{background:#fff1ef;color:var(--red)}
+.preview{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#7ed498,#238f4a);display:grid;place-items:center;color:#fff;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover}.mini{font-size:.88rem;color:var(--mt)}
+.upload{border:2px dashed rgba(31,143,71,.18);border-radius:18px;padding:20px;text-align:center;color:var(--mt);background:#fbfefc}.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}.g-item{background:#fff;border:1px solid rgba(31,143,71,.1);border-radius:16px;padding:10px}.g-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}.danger{padding:14px 16px;border-radius:16px;background:#fff6f5;border:1px solid rgba(217,45,32,.16);color:#7a231d}.code{background:#0f1d14;color:#ddffe6;padding:16px;border-radius:16px;white-space:pre-wrap;font-family:monospace;line-height:1.7}
+.login-layer{position:fixed;inset:0;background:rgba(12,36,20,.52);display:grid;place-items:center;z-index:200}.login-box{width:min(420px,calc(100% - 32px));background:#fff;border-radius:24px;box-shadow:var(--sh);padding:24px}.login-box h2{margin-bottom:10px}.login-box p{color:var(--mt);margin-bottom:16px}.login-box .f{margin-bottom:10px}
+@media(max-width:1100px){.hero-g,.main,.grid2{grid-template-columns:1fr}.stats-g{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.w{width:min(100% - 20px,1280px)}.top-i{justify-content:center}.brand{align-items:flex-start}.menu{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.mb{text-align:center}.tools{flex-direction:column}.tools input{max-width:none!important}.f input,.f textarea,.f select{font-size:16px}}
+@media(max-width:720px){.fgrid,.stats-g,.gallery{grid-template-columns:1fr}.hero-c{padding:18px}.pane-c{padding:16px}th,td{font-size:.9rem;padding:11px 9px}.logo{width:46px;height:46px}}
+</style>
+</head>
+<body>
+<div class="login-layer" id="loginLayer">
+  <div class="login-box">
+    <h2>تسجيل دخول الإدارة</h2>
+    <p>بيانات الدخول الافتراضية للتجربة: <strong>admin / admin123</strong></p>
+    <div class="f"><label>اسم المستخدم</label><input id="lgUser" value="admin" /></div>
+    <div class="f"><label>كلمة المرور</label><input id="lgPass" type="password" value="admin123" /></div>
+    <button class="btn" style="width:100%" onclick="login()">دخول</button>
+  </div>
+</div>
+
+<div class="top">
+  <div class="w top-i">
+    <div class="brand">
+      <div class="logo">أك</div>
+      <div>
+        <h1>لوحة تحكم أبو خالد للتموين الغذائي</h1>
+        <p>إدارة كاملة للمنتجات والصور والطلبات ومناطق التوصيل</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="ghost" href="/">فتح المتجر</a>
+      <button class="ghost" onclick="exportData()">تصدير البيانات</button>
+      <button class="btn" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="w hero-g">
+    <div class="card hero-c">
+      <h2>واجهة إدارة مبرمجة وجاهزة للتطوير</h2>
+      <p>النسخة الحالية مرتبطة بخادم فعلي وواجهات API لحفظ المنتجات والطلبات والإعدادات. تقدر تضيف منتجات، تعدل الأسعار، ترفع صور، وتتحكم في نطاق التوصيل من داخل اللوحة مباشرة.</p>
+      <div class="note">المرحلة الحالية مناسبة كنواة حقيقية للمشروع. الخطوة اللي بعدها تكون نشرها على استضافة وربط دومين وقاعدة بيانات إنتاجية إن أحببت.</div>
+    </div>
+    <div class="card hero-side">
+      <div class="stat"><strong id="sProducts">0</strong><span>منتجات</span></div>
+      <div class="stat"><strong id="sOrders">0</strong><span>طلبات</span></div>
+      <div class="stat"><strong id="sMedia">0</strong><span>صور مرفوعة</span></div>
+      <div class="stat"><strong id="sRadius">0 كم</strong><span>نطاق التوصيل</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="w main">
+  <aside class="card menu">
+    <button class="mb act" onclick="showPane('dashboard',this)">نظرة عامة</button>
+    <button class="mb" onclick="showPane('products',this)">إدارة المنتجات</button>
+    <button class="mb" onclick="showPane('media',this)">رفع الصور</button>
+    <button class="mb" onclick="showPane('orders',this)">إدارة الطلبات</button>
+    <button class="mb" onclick="showPane('settings',this)">إعدادات المتجر</button>
+  </aside>
+
+  <div>
+    <section class="pane act" id="pane-dashboard">
+      <div class="card pane-c">
+        <div class="sh"><div><h3>نظرة عامة</h3><p>إحصائيات سريعة وحالة المتجر الحالية</p></div></div>
+        <div class="stats-g" id="overview"></div>
+      </div>
+      <div class="card pane-c" style="margin-top:16px">
+        <div class="sh"><div><h3>آخر الطلبات</h3><p>عرض مباشر لآخر الطلبات الواردة</p></div><button class="ghost" onclick="seedOrders()">إنشاء طلبات تجريبية</button></div>
+        <div id="latestOrders"></div>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-products">
+      <div class="card pane-c">
+        <div class="sh"><div><h3>إدارة المنتجات</h3><p>إضافة وتعديل وحذف المنتجات</p></div></div>
+        <div class="grid2">
+          <div>
+            <div class="tools">
+              <input id="pSearch" placeholder="ابحث باسم المنتج" oninput="renderProducts()" style="max-width:320px" />
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="ghost" onclick="resetProductForm()">تنظيف النموذج</button>
+                <button class="btn" onclick="saveProduct()">حفظ المنتج</button>
+              </div>
+            </div>
+            <div style="overflow:auto">
+              <table>
+                <thead>
+                  <tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr>
+                </thead>
+                <tbody id="productsTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="padding:18px;border-radius:22px">
+            <h3 style="margin-bottom:12px">نموذج المنتج</h3>
+            <input type="hidden" id="editId" />
+            <div class="fgrid">
+              <div class="f"><label>الاسم بالعربي</label><input id="nameAr" /></div>
+              <div class="f"><label>الاسم بالإنجليزي</label><input id="nameEn" /></div>
+              <div class="f"><label>القسم</label><select id="category"></select></div>
+              <div class="f"><label>السعر</label><input id="price" type="number" step="0.5" /></div>
+              <div class="f"><label>إيموجي افتراضي</label><input id="emoji" placeholder="🍫" /></div>
+              <div class="f"><label>الحالة</label><select id="available"><option value="true">متوفر</option><option value="false">غير متوفر</option></select></div>
+              <div class="f full"><label>رابط الصورة</label><input id="image" placeholder="/uploads/file.jpg أو https://..." /></div>
+              <div class="f full"><label>وصف بالعربي</label><textarea id="descAr"></textarea></div>
+              <div class="f full"><label>وصف بالإنجليزي</label><textarea id="descEn"></textarea></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-media">
+      <div class="card pane-c">
+        <div class="sh"><div><h3>رفع الصور</h3><p>ارفع صور المنتجات ليتم حفظها داخل المشروع</p></div></div>
+        <div class="upload">
+          <input type="file" id="uploadInput" accept="image/*" onchange="uploadImage(event)" />
+          <div style="margin-top:10px">بعد الرفع يظهر الرابط ويمكنك وضعه مباشرة في المنتج</div>
+        </div>
+        <div id="uploadedLink" class="note" style="display:none"></div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-orders">
+      <div class="card pane-c">
+        <div class="sh"><div><h3>إدارة الطلبات</h3><p>تتبع الطلبات وتغيير حالتها</p></div></div>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>رقم الطلب</th><th>العميل</th><th>الموقع</th><th>المسافة</th><th>الإجمالي</th><th>الحالة</th><th>الطلبات</th></tr></thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-settings">
+      <div class="card pane-c">
+        <div class="sh"><div><h3>إعدادات المتجر</h3><p>اسم المتجر، الواتساب، ونطاق التوصيل</p></div></div>
+        <div class="fgrid">
+          <div class="f"><label>اسم المتجر</label><input id="storeName" /></div>
+          <div class="f"><label>رقم واتساب</label><input id="storeWhatsapp" /></div>
+          <div class="f"><label>خط عرض المتجر</label><input id="storeLat" type="number" step="any" /></div>
+          <div class="f"><label>خط طول المتجر</label><input id="storeLng" type="number" step="any" /></div>
+          <div class="f"><label>نصف القطر بالكيلومتر</label><input id="radiusKm" type="number" step="0.1" /></div>
+          <div class="f"><label>رسوم التوصيل</label><input id="deliveryFee" type="number" step="0.5" /></div>
+        </div>
+        <div class="danger" style="margin:16px 0">أي عميل خارج نصف القطر المحدد سيتم رفض طلبه تلقائيًا من الموقع.</div>
+        <button class="btn" onclick="saveSettings()">حفظ الإعدادات</button>
+        <div class="sh" style="margin-top:20px"><div><h3>معاينة رسالة واتساب</h3><p>الصيغة المستخدمة عند التحويل من الموقع</p></div></div>
+        <div class="code" id="waPreview"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+let auth = localStorage.getItem('ak_admin_auth') === '1';
+let state = { dashboard:{}, settings:{}, categories:[], products:[], orders:[], media:[] };
+
+function qs(id){ return document.getElementById(id); }
+function showPane(name,btn){ document.querySelectorAll('.pane').forEach(p=>p.classList.remove('act')); qs(`pane-${name}`).classList.add('act'); document.querySelectorAll('.mb').forEach(b=>b.classList.remove('act')); btn.classList.add('act'); }
+async function api(url, options={}){ const res = await fetch(url, options); let data = null; try{ data = await res.json(); }catch{} if(!res.ok) throw new Error(data?.message || 'Request failed'); return data; }
+
+async function login(){
+  try{
+    await api('/api/admin/login',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ username:qs('lgUser').value.trim(), password:qs('lgPass').value }) });
+    auth = true; localStorage.setItem('ak_admin_auth','1'); qs('loginLayer').style.display='none'; init();
+  }catch(e){ alert('بيانات الدخول غير صحيحة'); }
+}
+function logout(){ localStorage.removeItem('ak_admin_auth'); location.reload(); }
+
+async function init(){
+  const [dashboard, settings, categories, products, orders, media] = await Promise.all([
+    api('/api/dashboard'), api('/api/public-settings'), api('/api/categories'), api('/api/products?admin=1'), api('/api/orders'), api('/api/media')
+  ]);
+  state = { dashboard, settings, categories, products, orders, media };
+  renderStats(); renderOverview(); renderProducts(); renderOrders(); renderMedia(); fillSettings(); fillCategories(); renderWAPreview();
+}
+
+function renderStats(){ qs('sProducts').textContent = state.dashboard.products || 0; qs('sOrders').textContent = state.dashboard.orders || 0; qs('sMedia').textContent = state.dashboard.media || 0; qs('sRadius').textContent = `${state.dashboard.radiusKm || 0} كم`; }
+function renderOverview(){
+  const cards = [
+    ['إجمالي المنتجات', state.dashboard.products || 0],
+    ['المنتجات المتاحة', state.dashboard.availableProducts || 0],
+    ['الطلبات', state.dashboard.orders || 0],
+    ['إجمالي المبيعات', `${state.dashboard.totalSales || 0} ر.س`],
+    ['الصور', state.dashboard.media || 0],
+    ['نطاق التوصيل', `${state.dashboard.radiusKm || 0} كم`],
+    ['رقم واتساب', state.settings.whatsapp || '-'],
+    ['اللون', 'أخضر']
+  ];
+  qs('overview').innerHTML = cards.map(c=>`<div class="s-card"><strong>${c[1]}</strong><span>${c[0]}</span></div>`).join('');
+  qs('latestOrders').innerHTML = !state.orders.length ? '<div class="note">لا توجد طلبات بعد.</div>' : state.orders.slice(0,5).map(o=>`<div class="s-card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>#${o.id}</strong><span class="tag ${o.status==='ملغي'?'red':''}">${o.status}</span></div><div class="mini">${o.customer.name} — ${o.customer.city}</div><div class="mini">${o.items.map(i=>`${i.nameAr} × ${i.qty}`).join('، ')}</div><div style="margin-top:8px;font-weight:700;color:var(--gd)">${o.total} ر.س</div></div>`).join('');
+}
+function fillCategories(){ qs('category').innerHTML = state.categories.map(c=>`<option value="${c.id}">${c.nameAr}</option>`).join(''); }
+function renderProducts(){
+  const q = (qs('pSearch').value || '').trim().toLowerCase();
+  const rows = state.products.filter(p=>!q || p.nameAr.toLowerCase().includes(q) || p.nameEn.toLowerCase().includes(q)).map(p=>`<tr>
+    <td><div style="display:flex;gap:10px;align-items:center"><div class="preview">${p.image?`<img src="${p.image}" alt="${p.nameAr}"/>`:(p.emoji||'🛍️')}</div><div><strong>${p.nameAr}</strong><div class="mini">${p.nameEn}</div></div></div></td>
+    <td>${state.categories.find(c=>c.id===p.category)?.nameAr || p.category}</td>
+    <td>${p.price} ر.س</td>
+    <td><span class="tag ${p.available===false?'red':''}">${p.available===false?'غير متوفر':'متوفر'}</span></td>
+    <td><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="editProduct(${p.id})">تعديل</button><button class="ghost" onclick="deleteProduct(${p.id})">حذف</button></div></td>
+  </tr>`).join('');
+  qs('productsTable').innerHTML = rows || '<tr><td colspan="5"><div class="note">لا توجد نتائج.</div></td></tr>';
+}
+function resetProductForm(){ ['editId','nameAr','nameEn','price','emoji','image','descAr','descEn'].forEach(id=>qs(id).value=''); qs('available').value='true'; if(state.categories[0]) qs('category').value=state.categories[0].id; }
+function editProduct(id){ const p = state.products.find(x=>x.id===id); if(!p) return; qs('editId').value=p.id; qs('nameAr').value=p.nameAr; qs('nameEn').value=p.nameEn; qs('category').value=p.category; qs('price').value=p.price; qs('emoji').value=p.emoji||''; qs('image').value=p.image||''; qs('available').value=String(p.available!==false); qs('descAr').value=p.descriptionAr||''; qs('descEn').value=p.descriptionEn||''; window.scrollTo({top:220,behavior:'smooth'}); }
+async function saveProduct(){
+  const body = { nameAr:qs('nameAr').value.trim(), nameEn:qs('nameEn').value.trim(), category:qs('category').value, price:Number(qs('price').value||0), emoji:qs('emoji').value.trim()||'🛍️', image:qs('image').value.trim(), available:qs('available').value==='true', descriptionAr:qs('descAr').value.trim(), descriptionEn:qs('descEn').value.trim() };
+  if(!body.nameAr || !body.nameEn || !body.price){ alert('املأ الاسم والسعر أولاً'); return; }
+  const id = qs('editId').value;
+  if(id) await api(`/api/products/${id}`,{ method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+  else await api('/api/products',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+  resetProductForm(); await init(); alert('تم حفظ المنتج');
+}
+async function deleteProduct(id){ if(!confirm('هل تريد حذف المنتج؟')) return; await api(`/api/products/${id}`,{ method:'DELETE' }); await init(); }
+async function uploadImage(ev){
+  const file = ev.target.files?.[0]; if(!file) return;
+  const fd = new FormData(); fd.append('image', file);
+  const item = await api('/api/upload',{ method:'POST', body:fd });
+  qs('uploadedLink').style.display='block'; qs('uploadedLink').textContent = `تم رفع الصورة. الرابط: ${item.url}`; qs('image').value = item.url; await init();
+}
+function renderMedia(){ qs('gallery').innerHTML = !state.media.length ? '<div class="note" style="grid-column:1/-1">لا توجد صور مرفوعة بعد.</div>' : state.media.map(m=>`<div class="g-item"><img src="${m.url}" alt="${m.fileName}"/><div class="mini" style="margin-top:6px;word-break:break-all">${m.url}</div></div>`).join(''); }
+function renderOrders(){ qs('ordersTable').innerHTML = !state.orders.length ? '<tr><td colspan="7"><div class="note">لا توجد طلبات بعد.</div></td></tr>' : state.orders.map(o=>`<tr><td>#${o.id}</td><td>${o.customer.name}<div class="mini">${o.customer.phone}</div></td><td>${o.customer.city}<div class="mini">${o.customer.area||'-'}</div></td><td>${o.distanceKm||0} كم</td><td>${o.total} ر.س</td><td><select onchange="updateOrderStatus(${o.id},this.value)">${['جديد','قيد التنفيذ','مكتمل','ملغي'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${o.items.map(i=>`${i.nameAr} × ${i.qty}`).join('، ')}</td></tr>`).join(''); }
+async function updateOrderStatus(id,status){ await api(`/api/orders/${id}/status`,{ method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({status}) }); await init(); }
+function fillSettings(){ qs('storeName').value = state.settings.storeName || ''; qs('storeWhatsapp').value = state.settings.whatsapp || ''; qs('storeLat').value = state.settings.storeLat || ''; qs('storeLng').value = state.settings.storeLng || ''; qs('radiusKm').value = state.settings.deliveryRadiusKm || 0; qs('deliveryFee').value = state.settings.deliveryFee || 0; }
+async function saveSettings(){ const body = { storeName:qs('storeName').value.trim(), whatsapp:qs('storeWhatsapp').value.trim(), storeLat:Number(qs('storeLat').value||0), storeLng:Number(qs('storeLng').value||0), deliveryRadiusKm:Number(qs('radiusKm').value||0), deliveryFee:Number(qs('deliveryFee').value||0) }; await api('/api/settings',{ method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) }); await init(); alert('تم حفظ الإعدادات'); }
+function renderWAPreview(){ qs('waPreview').textContent = `السلام عليكم، هذا طلب جديد من موقع ${state.settings.storeName || 'أبو خالد للتموين الغذائي'}\n\nاسم العميل: [الاسم]\nرقم الجوال: [الجوال]\nالمدينة: [المدينة]\nالحي: [الحي]\n\nالطلبات:\n- المنتج 1 × 2 = 10 ر.س\n- المنتج 2 × 1 = 6 ر.س\n\nإجمالي الطلب: 16 ر.س\nطريقة الدفع: الدفع عند الاستلام`; }
+async function exportData(){ const [products,orders,settings] = await Promise.all([api('/api/products?admin=1'), api('/api/orders'), api('/api/public-settings')]); const blob = new Blob([JSON.stringify({products,orders,settings}, null, 2)],{type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'abukhalid-export.json'; a.click(); URL.revokeObjectURL(a.href); }
+async function seedOrders(){ const products = state.products.slice(0,2); if(products.length<2){ alert('أضف منتجات أولاً'); return; } const lat=(Number(state.settings.storeLat)+0.005).toFixed(6), lng=(Number(state.settings.storeLng)+0.004).toFixed(6); await api('/api/orders',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ customer:{ name:'عميل تجريبي', phone:'0555555555', city:'الرياض', area:'حي تجريبي', notes:'' }, customerLat:Number(lat), customerLng:Number(lng), items:products.map((p,i)=>({id:p.id,qty:i+1})) }) }); await init(); }
+if(auth){ qs('loginLayer').style.display='none'; init(); }
+</script>
+</body>
+</html>

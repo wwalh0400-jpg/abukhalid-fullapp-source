@@ -1,0 +1,48 @@
+{
+  "settings": {
+    "storeName": "أبو خالد للتموين الغذائي",
+    "whatsapp": "0560661478",
+    "themeColor": "#1f8f47",
+    "defaultLang": "ar",
+    "storeLat": 24.7136,
+    "storeLng": 46.6753,
+    "deliveryRadiusKm": 3,
+    "currency": "ر.س",
+    "deliveryFee": 0,
+    "allowCashOnDelivery": true
+  },
+  "admin": {
+    "username": "admin",
+    "password": "admin123"
+  },
+  "categories": [
+    { "id": "sweets", "nameAr": "الحلويات", "nameEn": "Sweets", "icon": "🍭" },
+    { "id": "chips", "nameAr": "البطاطسات", "nameEn": "Chips", "icon": "🥔" },
+    { "id": "drinks", "nameAr": "المشروبات", "nameEn": "Drinks", "icon": "🥤" },
+    { "id": "dairy", "nameAr": "الألبان", "nameEn": "Dairy", "icon": "🥛" },
+    { "id": "electrical", "nameAr": "المواد الكهربائية", "nameEn": "Electrical", "icon": "💡" },
+    { "id": "toys", "nameAr": "الألعاب", "nameEn": "Toys", "icon": "🧸" }
+  ],
+  "products": [
+    { "id": 1, "category": "sweets", "nameAr": "شوكولاتة بالحليب", "nameEn": "Milk Chocolate", "price": 5, "image": "", "emoji": "🍫", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 2, "category": "sweets", "nameAr": "بسكويت شوكولاتة", "nameEn": "Chocolate Biscuits", "price": 4, "image": "", "emoji": "🍪", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 3, "category": "sweets", "nameAr": "ميني دونات", "nameEn": "Mini Donuts", "price": 9, "image": "", "emoji": "🍩", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 4, "category": "chips", "nameAr": "بطاطس كلاسيك مملح", "nameEn": "Classic Salted Chips", "price": 3, "image": "", "emoji": "🥔", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 5, "category": "chips", "nameAr": "بطاطس جبنة", "nameEn": "Cheese Chips", "price": 4, "image": "", "emoji": "🧀", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 6, "category": "chips", "nameAr": "بطاطس باربكيو", "nameEn": "BBQ Chips", "price": 4, "image": "", "emoji": "🔥", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 7, "category": "drinks", "nameAr": "ماء صغير", "nameEn": "Small Water", "price": 1, "image": "", "emoji": "💧", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 8, "category": "drinks", "nameAr": "عصير برتقال", "nameEn": "Orange Juice", "price": 3, "image": "", "emoji": "🍊", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 9, "category": "drinks", "nameAr": "مشروب غازي كولا", "nameEn": "Cola Soft Drink", "price": 4, "image": "", "emoji": "🥤", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 10, "category": "dairy", "nameAr": "حليب طويل الأجل", "nameEn": "Long Life Milk", "price": 6, "image": "", "emoji": "🥛", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 11, "category": "dairy", "nameAr": "لبن زبادي", "nameEn": "Yogurt Drink", "price": 2, "image": "", "emoji": "🍶", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 12, "category": "dairy", "nameAr": "جبنة شرائح", "nameEn": "Sliced Cheese", "price": 9, "image": "", "emoji": "🧀", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 13, "category": "electrical", "nameAr": "بطاريات قلم", "nameEn": "AA Batteries", "price": 8, "image": "", "emoji": "🔋", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 14, "category": "electrical", "nameAr": "لمبة LED", "nameEn": "LED Bulb", "price": 12, "image": "", "emoji": "💡", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 15, "category": "electrical", "nameAr": "شاحن جوال سريع", "nameEn": "Fast Phone Charger", "price": 25, "image": "", "emoji": "🔌", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 16, "category": "toys", "nameAr": "سيارة لعبة صغيرة", "nameEn": "Mini Toy Car", "price": 6, "image": "", "emoji": "🚗", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 17, "category": "toys", "nameAr": "كرة مطاطية", "nameEn": "Rubber Ball", "price": 5, "image": "", "emoji": "⚽", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" },
+    { "id": 18, "category": "toys", "nameAr": "دفتر تلوين", "nameEn": "Coloring Book", "price": 6, "image": "", "emoji": "🎨", "available": true, "descriptionAr": "منتج تجريبي", "descriptionEn": "Demo product" }
+  ],
+  "orders": [],
+  "media": []
+}
